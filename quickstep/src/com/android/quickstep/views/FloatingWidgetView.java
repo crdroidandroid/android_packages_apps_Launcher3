@@ -223,11 +223,15 @@ public class FloatingWidgetView extends FrameLayout implements AnimatorListener,
      */
     public void update(float linearProgress, float widgetAlphaLowerBound, RectF backgroundPosition,
             float floatingWidgetAlpha,  float cornerRadiusProgress) {
+        // Fade the fallback out with the window, before the widget fades in, so it never
+        // shows as a frame around the widget.
+        float fallbackAlpha = Math.min(
+                Utilities.mapBoundToRange(linearProgress, 0f, 0.5f, 1f, 0f, LINEAR),
+                Utilities.mapBoundToRange(linearProgress,
+                        widgetAlphaLowerBound, 1f, 1f, 0f, LINEAR));
         update(backgroundPosition, floatingWidgetAlpha,
                 Utilities.mapBoundToRange(linearProgress, 0.5f, 1f, 0f, 1f, LINEAR),
-                Utilities.mapBoundToRange(linearProgress,
-                        widgetAlphaLowerBound, 1f, 1f, 0f, LINEAR),
-                cornerRadiusProgress);
+                fallbackAlpha, cornerRadiusProgress);
     }
 
     public float getOutlineRadius() {
