@@ -56,9 +56,6 @@ public class PredictionRowView<T extends Context & ActivityContext>
 
     private final T mActivityContext;
     private int mNumPredictedAppsPerRow;
-    // Extra padding that is used in the top app rows (prediction and search) that is not used in
-    // the regular A-Z list.
-    private final int mTopRowExtraHeight;
 
     // Helper to drawing the focus indicator.
     private final FocusIndicatorHelper mFocusHelper;
@@ -84,8 +81,6 @@ public class PredictionRowView<T extends Context & ActivityContext>
         mActivityContext = ActivityContext.lookupContext(context);
         mNumPredictedAppsPerRow =
                 mActivityContext.getDeviceProfile().getAllAppsProfile().getNumShownAllAppsColumns();
-        mTopRowExtraHeight = getResources().getDimensionPixelSize(
-                R.dimen.all_apps_search_top_row_extra_height);
         updateVisibility();
     }
 
@@ -139,10 +134,10 @@ public class PredictionRowView<T extends Context & ActivityContext>
         if (getVisibility() == GONE) {
             return 0;
         }
-        // Match the rows of the A-Z list, whose cell height follows the drawer settings: the row
-        // height, two line labels, and square cells when labels are hidden.
+        // Match the rows of the A-Z list exactly, whose cell height follows the drawer settings:
+        // the row height, two line labels, and square cells when labels are hidden.
         int cellHeight = mActivityContext.getDeviceProfile().getAllAppsProfile().getCellHeightPx();
-        return cellHeight + mTopRowExtraHeight + getPaddingTop() + getPaddingBottom();
+        return cellHeight + getPaddingTop() + getPaddingBottom();
     }
 
     @Override
