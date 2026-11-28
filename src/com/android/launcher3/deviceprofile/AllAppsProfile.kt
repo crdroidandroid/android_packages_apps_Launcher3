@@ -64,6 +64,20 @@ data class AllAppsProfile(
 
     companion object Factory {
 
+        /**
+         * Returns whether the drawer shows as many columns as the home screen. Its icons and labels
+         * then use the home screen sizes, since the grids define separate drawer sizes that would
+         * otherwise make the same icons look different between the two.
+         */
+        private fun matchesWorkspaceColumns(
+            inv: InvariantDeviceProfile,
+            displayOptionSpec: DisplayOptionSpec,
+        ) = displayOptionSpec.numAllAppsColumns == inv.numColumns
+
+        /** Returns the home screen label size, unless home screen labels are hidden. */
+        private fun workspaceTextSizePx(workspaceProfile: WorkspaceProfile): Float? =
+            workspaceProfile.iconTextSizePx.takeIf { it > 0 }?.toFloat()
+
         private fun calculateAllAppsBorderSpacePx(
             inv: InvariantDeviceProfile,
             metric: DisplayMetrics,
@@ -92,9 +106,13 @@ data class AllAppsProfile(
             var allAppsCellHeightPx =
                 ((pxFromDp(inv.allAppsCellSize[typeIndex].y, metric) + allAppsBorderSpacePx.y)
                 * allAppsCellHeightMultiplier).toInt()
-            var allAppsIconSizePx = pxFromDp(inv.allAppsIconSize[typeIndex], metric)
+            val matchWorkspace = matchesWorkspaceColumns(inv, displayOptionSpec)
+            var allAppsIconSizePx =
+                if (matchWorkspace) workspaceProfile.iconSizePx
+                else pxFromDp(inv.allAppsIconSize[typeIndex], metric)
             val allAppsIconTextSizePx =
-                pxFromSp(inv.allAppsIconTextSize[typeIndex], metric).toFloat()
+                workspaceTextSizePx(workspaceProfile).takeIf { matchWorkspace }
+                    ?: pxFromSp(inv.allAppsIconTextSize[typeIndex], metric).toFloat()
             val allAppsIconDrawablePaddingPx =
                 max(
                     0,
@@ -222,7 +240,10 @@ data class AllAppsProfile(
             allAppsCellHeightMultiplier: Float,
         ): AllAppsProfile {
             val allAppsBorderSpacePx = calculateAllAppsBorderSpacePx(inv, metric, typeIndex, scale)
-            val allAppsIconSizePx = max(1, pxFromDp(inv.allAppsIconSize[typeIndex], metric, scale))
+            val matchWorkspace = matchesWorkspaceColumns(inv, displayOptionSpec)
+            val allAppsIconSizePx =
+                if (matchWorkspace) workspaceProfile.iconSizePx
+                else max(1, pxFromDp(inv.allAppsIconSize[typeIndex], metric, scale))
             val allAppsIconDrawablePaddingPx =
                 res.getDimensionPixelSize(R.dimen.all_apps_icon_drawable_padding)
             val cellWidthPx = allAppsIconSizePx + (2 * allAppsIconDrawablePaddingPx)
@@ -248,9 +269,10 @@ data class AllAppsProfile(
                 iconSizePx = allAppsIconSizePx,
                 // We need the double conversion to keep the original behaviour
                 iconTextSizePx =
-                    (pxFromSp(inv.allAppsIconTextSize[typeIndex], metric).toFloat() * scale)
-                        .toInt()
-                        .toFloat(),
+                    workspaceTextSizePx(workspaceProfile).takeIf { matchWorkspace }
+                        ?: (pxFromSp(inv.allAppsIconTextSize[typeIndex], metric).toFloat() * scale)
+                            .toInt()
+                            .toFloat(),
                 iconDrawablePaddingPx = allAppsIconDrawablePaddingPx,
                 maxAllAppsTextLineCount = 1,
                 cellWidthPx = cellWidthPx,
