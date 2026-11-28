@@ -53,6 +53,7 @@ final class FloatingWidgetBackgroundView extends View {
     private float mInitialOutlineRadius;
     private float mOutlineRadius;
     private boolean mIsUsingFallback;
+    private float mSourceAlpha = 1f;
     private View mSourceView;
 
     FloatingWidgetBackgroundView(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
@@ -72,6 +73,8 @@ final class FloatingWidgetBackgroundView extends View {
         mSourceView = backgroundView;
         mInitialOutlineRadius = getOutlineRadius(hostView, backgroundView);
         mIsUsingFallback = false;
+        // The host's own alpha is animated separately, so only honor a child background's.
+        mSourceAlpha = backgroundView == hostView ? 1f : backgroundView.getAlpha();
         if (isSupportedDrawable(backgroundView.getForeground())) {
             if (backgroundView.getTag(R.id.saved_floating_widget_foreground) == null) {
                 mOriginalForeground = backgroundView.getForeground();
@@ -117,7 +120,7 @@ final class FloatingWidgetBackgroundView extends View {
                 * cornerRadiusProgress;
         mForegroundProperties.updateDrawable(mFinalRadius, cornerRadiusProgress);
         mBackgroundProperties.updateDrawable(mFinalRadius, cornerRadiusProgress);
-        setAlpha(mIsUsingFallback ? fallbackAlpha : 1f);
+        setAlpha(mIsUsingFallback ? fallbackAlpha : mSourceAlpha);
     }
 
     /** Restores the drawables to the source view. */
@@ -137,6 +140,7 @@ final class FloatingWidgetBackgroundView extends View {
         mOriginalBackground = null;
         mOutlineRadius = 0;
         mFinalRadius = 0;
+        mSourceAlpha = 1f;
         setForeground(null);
         setBackground(null);
     }
