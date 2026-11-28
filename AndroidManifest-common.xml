@@ -223,6 +223,14 @@
             android:exported="false"
             android:autoRemoveFromRecents="true" />
 
+        <!-- Icon and Font Size -->
+        <activity
+            android:name="com.android.launcher3.settings.iconsize.IconSizeSettingsActivity"
+            android:label="@string/icon_font_size_title"
+            android:theme="@style/HomeSettings.Theme"
+            android:exported="false"
+            android:autoRemoveFromRecents="true" />
+
         <!-- Page Transition -->
         <activity
             android:name="com.android.launcher3.pagetransition.PageTransitionSettingsActivity"

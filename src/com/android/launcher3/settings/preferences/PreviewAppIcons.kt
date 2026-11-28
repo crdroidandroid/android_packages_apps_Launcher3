@@ -39,7 +39,13 @@ object PreviewAppIcons {
     @JvmStatic
     @WorkerThread
     fun load(context: Context, max: Int): List<BitmapInfo> =
-        runCatching { loadIcons(context, max) }
+        loadApps(context, max).map { it.bitmap }
+
+    /** Loads apps with their titles and icons, as the launcher shows them. */
+    @JvmStatic
+    @WorkerThread
+    fun loadApps(context: Context, max: Int): List<AppInfo> =
+        runCatching { loadAppInfos(context, max) }
             .onFailure { Log.w(TAG, "Unable to load preview icons", it) }
             .getOrDefault(emptyList())
 
@@ -57,7 +63,7 @@ object PreviewAppIcons {
         return info.newIcon(context, flags, customShape)
     }
 
-    private fun loadIcons(context: Context, max: Int): List<BitmapInfo> {
+    private fun loadAppInfos(context: Context, max: Int): List<AppInfo> {
         val user = Process.myUserHandle()
         val launcherApps = context.getSystemService(LauncherApps::class.java) ?: return emptyList()
         val iconCache = LauncherAppState.getInstance(context).iconCache
@@ -70,9 +76,9 @@ object PreviewAppIcons {
             .sortedBy { it.label.toString().lowercase() }
             .take(max)
             .map { activity ->
-                AppInfo(context, activity, user)
-                    .also { iconCache.getTitleAndIcon(it, activity, lookupFlag) }
-                    .bitmap
+                AppInfo(context, activity, user).also {
+                    iconCache.getTitleAndIcon(it, activity, lookupFlag)
+                }
             }
     }
 }

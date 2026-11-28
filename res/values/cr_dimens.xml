@@ -32,4 +32,9 @@
 
     <!-- Oval preview size -->
     <dimen name="oval_notification_size">26dp</dimen>
+
+    <!-- Icon and font size preview -->
+    <dimen name="icon_size_preview_row_padding">8dp</dimen>
+    <dimen name="icon_size_preview_label_padding">4dp</dimen>
+    <dimen name="icon_size_preview_label_shadow_radius">2dp</dimen>
 </resources>

@@ -40,6 +40,11 @@ import com.google.android.material.slider.Slider;
 
 public class CustomSeekBarPreference extends SliderPreference {
 
+    /** Receives the slider value while the user is still dragging it. */
+    public interface OnValueDraggedListener {
+        void onValueDragged(int value);
+    }
+
     private static final String SETTINGS_NS = "http://schemas.android.com/apk/res/com.android.settings";
     private static final String ANDROIDNS = "http://schemas.android.com/apk/res/android";
 
@@ -56,6 +61,9 @@ public class CustomSeekBarPreference extends SliderPreference {
 
     private boolean mInUserDrag = false;
 
+    @Nullable
+    private OnValueDraggedListener mDraggedListener;
+
     public CustomSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         readLegacyAttrs(context, attrs);
@@ -69,6 +77,14 @@ public class CustomSeekBarPreference extends SliderPreference {
         initDefaults();
         mUserSummary = super.getSummary();
         updateSummaryNow();
+    }
+
+    /**
+     * Sets a listener for values the user drags through, before the final value is applied
+     * through the regular change listener.
+     */
+    public void setOnValueDraggedListener(@Nullable OnValueDraggedListener listener) {
+        mDraggedListener = listener;
     }
 
     private void initDefaults() {
@@ -253,6 +269,9 @@ public class CustomSeekBarPreference extends SliderPreference {
                 if (fromUser) {
                     summaryView.setText(composeSummary(mUserSummary, (int) value));
                     updatePlusMinusEnabledStates(holder);
+                    if (mDraggedListener != null) {
+                        mDraggedListener.onValueDragged(Math.round(value));
+                    }
                 }
             });
             slider.addOnSliderTouchListener(new Slider.OnSliderTouchListener() {

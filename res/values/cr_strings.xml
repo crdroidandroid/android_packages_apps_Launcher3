@@ -132,6 +132,10 @@
     <!-- Font size -->
     <string name="font_size_title">Font size</string>
 
+    <!-- Icon and font size -->
+    <string name="icon_font_size_title">Icon and font size</string>
+    <string name="icon_font_size_summary">Icons %1$s, text %2$s</string>
+
     <!-- App label -->
     <string name="icon_two_lines_title">Use two lines for app label</string>
 
