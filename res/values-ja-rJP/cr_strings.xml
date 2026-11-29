@@ -111,6 +111,9 @@
     <string name="icon_size_title">アイコンのサイズ</string>
     <!-- Font size -->
     <string name="font_size_title">フォントのサイズ</string>
+    <!-- Icon and font size -->
+    <string name="icon_font_size_title">アイコンとフォントのサイズ</string>
+    <string name="icon_font_size_summary">アイコン %1$s, テキスト %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">アプリのラベルを2行にする</string>
     <!-- Row Height -->
@@ -472,4 +475,6 @@
     <string name="page_transition_wipe">削除</string>
     <string name="page_transition_zoom_fade">ズームフェード</string>
     <string name="page_transition_throw">スロー</string>
+    <!-- Long press option of an app drawer folder -->
+    <string name="all_apps_remove_folder">フォルダーを削除</string>
 </resources>

@@ -111,6 +111,9 @@
     <string name="icon_size_title">Размер значка</string>
     <!-- Font size -->
     <string name="font_size_title">Размер шрифта</string>
+    <!-- Icon and font size -->
+    <string name="icon_font_size_title">Размер значка и шрифта</string>
+    <string name="icon_font_size_summary">Значки %1$s, текст %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">Название в две строки</string>
     <!-- Row Height -->
@@ -472,4 +475,6 @@
     <string name="page_transition_wipe">Стирание</string>
     <string name="page_transition_zoom_fade">Затухание при увеличении</string>
     <string name="page_transition_throw">Бросок</string>
+    <!-- Long press option of an app drawer folder -->
+    <string name="all_apps_remove_folder">Удалить папку</string>
 </resources>

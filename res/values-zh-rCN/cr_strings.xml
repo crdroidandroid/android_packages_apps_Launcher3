@@ -111,6 +111,9 @@
     <string name="icon_size_title">图标大小</string>
     <!-- Font size -->
     <string name="font_size_title">字体大小</string>
+    <!-- Icon and font size -->
+    <string name="icon_font_size_title">图标与字体大小</string>
+    <string name="icon_font_size_summary">图标 %1$s，文字 %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">使用两行应用标签</string>
     <!-- Row Height -->
@@ -472,4 +475,6 @@
     <string name="page_transition_wipe">擦除</string>
     <string name="page_transition_zoom_fade">缩放淡入淡出</string>
     <string name="page_transition_throw">抛射</string>
+    <!-- Long press option of an app drawer folder -->
+    <string name="all_apps_remove_folder">移除文件夹</string>
 </resources>

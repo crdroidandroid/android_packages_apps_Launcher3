@@ -111,6 +111,9 @@
     <string name="icon_size_title">Pictogram grootte</string>
     <!-- Font size -->
     <string name="font_size_title">Leterrtype grootte</string>
+    <!-- Icon and font size -->
+    <string name="icon_font_size_title">Pictogram en lettergrootte</string>
+    <string name="icon_font_size_summary">Pictogrammen %1$s, tekst %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">Gebruik twee regels voor app label</string>
     <!-- Row Height -->
@@ -472,4 +475,6 @@
     <string name="page_transition_wipe">Wissen</string>
     <string name="page_transition_zoom_fade">Zoom vervagen</string>
     <string name="page_transition_throw">Gooien</string>
+    <!-- Long press option of an app drawer folder -->
+    <string name="all_apps_remove_folder">Map verwijderen</string>
 </resources>

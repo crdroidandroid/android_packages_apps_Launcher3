@@ -111,6 +111,9 @@
     <string name="icon_size_title">Taille des icônes</string>
     <!-- Font size -->
     <string name="font_size_title">Taille de police</string>
+    <!-- Icon and font size -->
+    <string name="icon_font_size_title">Icon and font size</string>
+    <string name="icon_font_size_summary">Icons %1$s, text %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">Utiliser deux lignes pour le label de l\'application</string>
     <!-- Row Height -->
@@ -472,4 +475,6 @@
     <string name="page_transition_wipe">Wipe</string>
     <string name="page_transition_zoom_fade">Zoom fade</string>
     <string name="page_transition_throw">Throw</string>
+    <!-- Long press option of an app drawer folder -->
+    <string name="all_apps_remove_folder">Remove folder</string>
 </resources>
