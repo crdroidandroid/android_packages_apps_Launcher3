@@ -100,10 +100,10 @@
     <string name="meow_shape_title">喵</string>
     <string name="samsung_style_shape_title">Samsung 样式</string>
     <string name="stretched_shape_title">拉伸</string>
-    <string name="diamond_shape_title">Diamond</string>
-    <string name="egg_shape_title">Egg</string>
-    <string name="very_sunny_shape_title">Very sunny</string>
-    <string name="complex_clover_shape_title">Complex clover</string>
+    <string name="diamond_shape_title">鑽石</string>
+    <string name="egg_shape_title">蛋形</string>
+    <string name="very_sunny_shape_title">非常晴朗</string>
+    <string name="complex_clover_shape_title">複雜三葉草</string>
     <!-- Open keyboard -->
     <string name="drawer_open_keyboard_title">滑動即可開始搜尋</string>
     <string name="drawer_open_keyboard_summary">當打開抽屜時打開鍵盤</string>
@@ -112,8 +112,8 @@
     <!-- Font size -->
     <string name="font_size_title">字體大小</string>
     <!-- Icon and font size -->
-    <string name="icon_font_size_title">Icon and font size</string>
-    <string name="icon_font_size_summary">Icons %1$s, text %2$s</string>
+    <string name="icon_font_size_title">圖示和字體大小</string>
+    <string name="icon_font_size_summary">圖示 %1$s、文字 %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">使用兩行來顯示應用程式名稱</string>
     <!-- Row Height -->
@@ -368,7 +368,7 @@
     <string name="quick_event_weather_mist">霧</string>
     <string name="quick_event_weather_city_title">目前位置</string>
     <string name="quick_event_weather_city_summary">顯示目前所在地的天氣</string>
-    <string name="quick_event_weather_city_summary_unavailable">Not available with Google weather</string>
+    <string name="quick_event_weather_city_summary_unavailable">不適用於 Google 天氣</string>
     <string name="quick_event_weather_text_title">目前天氣狀況</string>
     <string name="quick_event_weather_text_summary">顯示目前的天氣概況</string>
     <!-- Auto-hide page indicator dots -->
@@ -383,29 +383,29 @@
     <string name="icon_pack_add">安裝更多...</string>
     <string name="icon_pack_no_market">沒有可用的應用程式商店</string>
     <!-- Icon shape -->
-    <string name="icon_shape_title">Icon shape</string>
-    <string name="icon_shape_default_label">System default</string>
-    <string name="icon_shape_custom">Custom</string>
+    <string name="icon_shape_title">圖示形狀</string>
+    <string name="icon_shape_default_label">系統預設</string>
+    <string name="icon_shape_custom">自訂</string>
     <string name="icon_shape_presets">預設顏色</string>
-    <string name="icon_shape_custom_create">Create custom shape</string>
-    <string name="icon_shape_custom_edit">Edit custom shape</string>
-    <string name="icon_shape_custom_title">Custom shape</string>
-    <string name="icon_shape_corner_top_left">Top left</string>
-    <string name="icon_shape_corner_top_right">Top right</string>
-    <string name="icon_shape_corner_bottom_left">Bottom left</string>
-    <string name="icon_shape_corner_bottom_right">Bottom right</string>
-    <string name="icon_shape_corner_round">Round</string>
-    <string name="icon_shape_corner_smooth">Smooth</string>
-    <string name="icon_shape_corner_cut">Cut</string>
-    <string name="icon_shape_apply">Apply</string>
-    <string name="icon_shape_reshape_pack_title">Fit icon pack icons to shape</string>
-    <string name="icon_shape_reshape_pack_summary">Place icon pack icons on a matching background in the selected icon shape</string>
-    <string name="icon_shape_unavailable_pack_summary">Turn on \u201cFit icon pack icons to shape\u201d in Icon pack to use with this icon pack</string>
-    <string name="folder_shape_title">Folder shape</string>
-    <string name="folder_shape_match_icon">Match icon shape</string>
-    <string name="folder_shape_custom_title">Custom folder shape</string>
-    <string name="folder_shape_custom_create">Create custom folder shape</string>
-    <string name="folder_shape_custom_edit">Edit custom folder shape</string>
+    <string name="icon_shape_custom_create">建立自訂形狀</string>
+    <string name="icon_shape_custom_edit">編輯自訂形狀</string>
+    <string name="icon_shape_custom_title">自訂形狀</string>
+    <string name="icon_shape_corner_top_left">左上</string>
+    <string name="icon_shape_corner_top_right">右上</string>
+    <string name="icon_shape_corner_bottom_left">左下</string>
+    <string name="icon_shape_corner_bottom_right">右下</string>
+    <string name="icon_shape_corner_round">圓形</string>
+    <string name="icon_shape_corner_smooth">平滑</string>
+    <string name="icon_shape_corner_cut">切角</string>
+    <string name="icon_shape_apply">套用</string>
+    <string name="icon_shape_reshape_pack_title">讓圖示包圖示符合形狀</string>
+    <string name="icon_shape_reshape_pack_summary">將圖示包圖示放在符合所選圖示形狀的背景上</string>
+    <string name="icon_shape_unavailable_pack_summary">在「圖示包」中開啟「讓圖示包圖示符合形狀」，以搭配此圖示包使用</string>
+    <string name="folder_shape_title">資料夾形狀</string>
+    <string name="folder_shape_match_icon">符合圖示形狀</string>
+    <string name="folder_shape_custom_title">自訂資料夾形狀</string>
+    <string name="folder_shape_custom_create">建立自訂資料夾形狀</string>
+    <string name="folder_shape_custom_edit">編輯自訂資料夾形狀</string>
     <!-- Wallpaper carousel -->
     <string name="wallpaper_carousel_title">桌布輪播</string>
     <string name="wallpaper_carousel_summary">透過長按菜單快速切換桌布</string>
@@ -460,21 +460,21 @@
     <string name="unlock_app">最近分頁中已解鎖的應用程式</string>
     <string name="lock_app">最近分頁中已鎖定的應用程式</string>
     <!-- Page transition -->
-    <string name="page_transition_title">Transition effect</string>
-    <string name="page_transition_none">None</string>
-    <string name="page_transition_simple">Simple</string>
-    <string name="page_transition_cube">Cube</string>
-    <string name="page_transition_card_stack">Card stack</string>
-    <string name="page_transition_tablet">Tablet</string>
-    <string name="page_transition_revolving_door">Revolving door</string>
-    <string name="page_transition_flip">Flip</string>
-    <string name="page_transition_flip_vertical">Flip vertical</string>
-    <string name="page_transition_in_and_out">In and out</string>
-    <string name="page_transition_accordion">Accordion</string>
-    <string name="page_transition_glass">Glass</string>
-    <string name="page_transition_wipe">Wipe</string>
-    <string name="page_transition_zoom_fade">Zoom fade</string>
-    <string name="page_transition_throw">Throw</string>
+    <string name="page_transition_title">轉場效果</string>
+    <string name="page_transition_none">無</string>
+    <string name="page_transition_simple">簡單</string>
+    <string name="page_transition_cube">立方體</string>
+    <string name="page_transition_card_stack">卡片堆疊</string>
+    <string name="page_transition_tablet">平板</string>
+    <string name="page_transition_revolving_door">旋轉門</string>
+    <string name="page_transition_flip">翻轉</string>
+    <string name="page_transition_flip_vertical">垂直翻轉</string>
+    <string name="page_transition_in_and_out">進出</string>
+    <string name="page_transition_accordion">手風琴</string>
+    <string name="page_transition_glass">玻璃</string>
+    <string name="page_transition_wipe">擦除</string>
+    <string name="page_transition_zoom_fade">縮放淡出</string>
+    <string name="page_transition_throw">拋出</string>
     <!-- Long press option of an app drawer folder -->
-    <string name="all_apps_remove_folder">Remove folder</string>
+    <string name="all_apps_remove_folder">移除資料夾</string>
 </resources>
