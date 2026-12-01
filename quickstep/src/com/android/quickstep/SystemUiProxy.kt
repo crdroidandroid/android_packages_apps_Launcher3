@@ -29,6 +29,7 @@ import android.graphics.Rect
 import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
+import android.os.IRemoteCallback
 import android.os.Message
 import android.os.RemoteException
 import android.os.Trace
@@ -438,6 +439,33 @@ constructor(
             systemUiProxy?.onSleepEvent(event)
         }
     }
+
+    fun requestNavbarPulseSurface(
+        hostToken: IBinder,
+        displayId: Int,
+        width: Int,
+        height: Int,
+        callback: IRemoteCallback,
+    ) =
+        executeWithErrorLog({ "Failed call requestNavbarPulseSurface" }) {
+            systemUiProxy?.requestNavbarPulseSurface(hostToken, displayId, width, height, callback)
+        }
+
+    fun updateNavbarPulseSurface(
+        callback: IRemoteCallback,
+        width: Int,
+        height: Int,
+        gravity: Int,
+        visible: Boolean,
+    ) =
+        executeWithErrorLog({ "Failed call updateNavbarPulseSurface" }) {
+            systemUiProxy?.updateNavbarPulseSurface(callback, width, height, gravity, visible)
+        }
+
+    fun releaseNavbarPulseSurface(callback: IRemoteCallback) =
+        executeWithErrorLog({ "Failed call releaseNavbarPulseSurface" }) {
+            systemUiProxy?.releaseNavbarPulseSurface(callback)
+        }
 
     fun onStatusBarTrackpadEvent(event: MotionEvent) =
         executeWithErrorLog({ "Failed call onStatusBarTrackpadEvent with arg: $event" }) {

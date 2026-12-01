@@ -80,6 +80,7 @@ import android.os.Handler;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.util.Property;
+import android.view.Display;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
@@ -279,6 +280,8 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
 
     private final boolean mIsUserUnlocked;
 
+    private @Nullable NavbarPulseController mNavbarPulseController;
+
     public NavbarButtonsViewController(TaskbarActivityContext context,
             @Nullable Context navigationBarPanelContext, NearestTouchFrame navButtonsView,
             Handler handler, TaskbarUiState taskbarUiState) {
@@ -457,6 +460,11 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
                     (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
                             onLayoutsUpdated()
             );
+        }
+
+        if (isPhoneMode && mContext.getDisplayId() == Display.DEFAULT_DISPLAY) {
+            mNavbarPulseController = new NavbarPulseController(mContext, mNavButtonsView);
+            mNavbarPulseController.init();
         }
     }
 
@@ -642,6 +650,9 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         boolean isSysuiDialogShowing = (sysUiStateFlags & SYSUI_STATE_DIALOG_SHOWING) != 0;
         updateStateForFlag(FLAG_IME_SWITCHER_BUTTON_VISIBLE, isImeSwitcherButtonVisible);
         updateStateForFlag(FLAG_IME_VISIBLE, isImeVisible);
+        if (mNavbarPulseController != null) {
+            mNavbarPulseController.setImeVisible(isImeVisible);
+        }
         updateStateForFlag(FLAG_BACK_DISMISS_IME, isBackDismissIme);
         updateStateForFlag(FLAG_A11Y_VISIBLE, a11yVisible);
         updateStateForFlag(FLAG_DISABLE_HOME, isHomeDisabled);
@@ -1210,6 +1221,10 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
 
     public void onDestroy() {
         mPropertyHolders.clear();
+        if (mNavbarPulseController != null) {
+            mNavbarPulseController.onDestroy();
+            mNavbarPulseController = null;
+        }
         if (mFloatingRotationButton != null) {
             mFloatingRotationButton.hide();
             mFloatingRotationButton = null;
