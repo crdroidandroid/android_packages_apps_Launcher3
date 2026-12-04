@@ -118,6 +118,7 @@ public class StashedHandleViewController implements TaskbarControllers.LoggableT
     private boolean mIsStashed;
     private boolean mIsLumaSamplingEnabled;
     private boolean mIsAppTransitionPending;
+    private boolean mIsPulseRunning;
     private boolean mTaskbarHidden;
 
     private float mTranslationYForSwipe;
@@ -270,6 +271,12 @@ public class StashedHandleViewController implements TaskbarControllers.LoggableT
                 }, Executors.UI_HELPER_EXECUTOR);
     }
 
+    public void setPulseRunning(boolean running) {
+        if (mIsPulseRunning == running) return;
+        mIsPulseRunning = running;
+        updateSamplingState();
+    }
+
 
     public void onDestroy() {
         if (mRegionSamplingHelper != null) {
@@ -368,7 +375,8 @@ public class StashedHandleViewController implements TaskbarControllers.LoggableT
     }
 
     private boolean shouldSample() {
-        return mIsStashed && mIsLumaSamplingEnabled && !mIsAppTransitionPending;
+        return mIsStashed && mIsLumaSamplingEnabled && !mIsAppTransitionPending
+                && !mIsPulseRunning;
     }
 
     protected void updateStashedHandleHintScale() {

@@ -34,10 +34,12 @@ import android.view.WindowManager
 import android.widget.FrameLayout
 import com.android.quickstep.SystemUiProxy
 import java.lang.ref.WeakReference
+import java.util.function.Consumer
 
 class NavbarPulseController(
     private val context: TaskbarActivityContext,
     private val navButtonsView: ViewGroup,
+    private val runningListener: Consumer<Boolean>,
 ) {
     private val handler = Handler(Looper.getMainLooper())
     private val systemUiProxy = SystemUiProxy.INSTANCE.get(context)
@@ -169,7 +171,7 @@ class NavbarPulseController(
     private fun releaseSurface() {
         surfaceCallback?.let { systemUiProxy.releaseNavbarPulseSurface(it) }
         surfaceCallback = null
-        surfaceView?.punchThrough = false
+        setRunning(false)
         lastWidth = -1
         lastHeight = -1
         lastGravity = Gravity.NO_GRAVITY
@@ -188,7 +190,14 @@ class NavbarPulseController(
 
     private fun onRunningChanged(callback: SurfaceCallback, running: Boolean) {
         if (callback !== surfaceCallback) return
-        surfaceView?.punchThrough = running
+        setRunning(running)
+    }
+
+    private fun setRunning(running: Boolean) {
+        val sv = surfaceView ?: return
+        if (sv.punchThrough == running) return
+        sv.punchThrough = running
+        runningListener.accept(running)
     }
 
     private fun updateHost() {

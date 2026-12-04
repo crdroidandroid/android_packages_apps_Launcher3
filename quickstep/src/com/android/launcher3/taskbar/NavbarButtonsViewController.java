@@ -463,7 +463,8 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         }
 
         if (isPhoneMode && mContext.getDisplayId() == Display.DEFAULT_DISPLAY) {
-            mNavbarPulseController = new NavbarPulseController(mContext, mNavButtonsView);
+            mNavbarPulseController = new NavbarPulseController(mContext, mNavButtonsView,
+                    mControllers.stashedHandleViewController::setPulseRunning);
             mNavbarPulseController.init();
         }
     }
