@@ -136,6 +136,7 @@ import com.android.launcher3.dragndrop.DragLayer;
 import com.android.launcher3.model.data.ItemInfo;
 import com.android.launcher3.remoteanimations.AnimOpenProperties;
 import com.android.launcher3.remoteanimations.ContainerAnimationRunner;
+import com.android.launcher3.remoteanimations.FreeformWindowSpringRunner;
 import com.android.launcher3.remoteanimations.RemoteAnimationCoordinateTransfer;
 import com.android.launcher3.remoteanimations.SpringAnimRunner;
 import com.android.launcher3.remoteanimations.StartingWindowListener;
@@ -1913,6 +1914,76 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
             }
         });
         return anim;
+    }
+
+    /**
+     * Closes a floating LMOFreeform window like an app going home: into the Dynamic Bar island
+     * when the app has events waiting there, otherwise into its icon on the home screen.
+     *
+     * @param leash the window in screen coordinates
+     * @param windowBounds where the window content is on screen
+     * @param onEnd called once the animation ended
+     * @return false if there is nothing to close the window into, then nothing is animated
+     */
+    public boolean animateFreeformWindowClose(String packageName, UserHandle user,
+            SurfaceControl leash, RectF windowBounds, float startRadius, Runnable onEnd) {
+        if (mLauncher.getDisplay() == null || windowBounds.isEmpty()) return false;
+        final boolean homeVisible = mLauncher.isStarted() && !mLauncher.isForceInvisible()
+                && !mLauncher.isInState(OVERVIEW)
+                && !mLauncher.getWorkspace().isOverlayShown();
+        final RectF islandBounds = IslandCloseTarget.boundsFor(packageName,
+                mLauncher.getDisplay().getRotation());
+        final RectFSpringAnim anim;
+        if (islandBounds != null) {
+            // The island is shown over anything, so this does not need the home screen.
+            anim = new RectFSpringAnim(new WidgetSpringConfig(
+                    mLauncher, mDeviceProfile, windowBounds, islandBounds));
+            anim.addOnUpdateListener(new FreeformWindowSpringRunner(leash, windowBounds,
+                    startRadius, islandBounds.height() / 2f, 1f,
+                    homeVisible ? mDragLayer : null));
+        } else {
+            if (!homeVisible || RemoveAnimationSettingsTracker.INSTANCE.get(mLauncher)
+                    .isRemoveAnimationEnabled()) {
+                return false;
+            }
+            final View launcherView = mLauncher.getFirstVisibleElementForAppClose(
+                    null /* svi */, packageName, user);
+            if (launcherView == null || launcherView instanceof LauncherAppWidgetHostView) {
+                return false;
+            }
+            final RectF targetRect = new RectF();
+            final FloatingIconView floatingIconView = getFloatingIconView(mLauncher,
+                    launcherView, null,
+                    mLauncher.getTaskbarInteractor() == null
+                            ? null
+                            : mLauncher.getTaskbarInteractor().findMatchingAsyncView(launcherView),
+                    true /* hideOriginal */, targetRect, false /* isOpening */);
+            anim = new RectFSpringAnim(new DefaultSpringConfig(
+                    mLauncher, mDeviceProfile, windowBounds, targetRect));
+            anim.addAnimatorListener(floatingIconView);
+            floatingIconView.setOnTargetChangeListener(anim::onTargetPositionChanged);
+            floatingIconView.setFastFinishRunnable(anim::end);
+
+            // Same as getClosingWindowAnimators(): fade the window out before the icon morphs.
+            final float windowAlphaThreshold = 1f - SHAPE_PROGRESS_DURATION;
+            final FreeformWindowSpringRunner runner = new FreeformWindowSpringRunner(leash,
+                    windowBounds, startRadius, targetRect.width() / 2f, 0.85f, mDragLayer);
+            anim.addOnUpdateListener((currentRectF, progress) -> {
+                float iconAlpha =
+                        Interpolators.clampToProgress(progress, 0f, windowAlphaThreshold);
+                floatingIconView.update(iconAlpha, currentRectF, progress,
+                        windowAlphaThreshold, runner.getCornerRadius(progress), false);
+                runner.onUpdate(currentRectF, progress);
+            });
+        }
+        anim.addAnimatorListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                onEnd.run();
+            }
+        });
+        anim.start(mLauncher, mDeviceProfile, new PointF());
+        return true;
     }
 
     /**

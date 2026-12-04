@@ -226,6 +226,7 @@ import com.android.quickstep.sysuiconnection.SysUIConnectionTracker;
 import com.android.quickstep.util.ActiveGestureProtoLogProxy;
 import com.android.quickstep.util.AnimUtils;
 import com.android.quickstep.util.AsyncClockEventDelegate;
+import com.android.quickstep.util.FreeformCloseAnimator;
 import com.android.quickstep.util.LauncherUnfoldAnimationController;
 import com.android.quickstep.util.QuickstepOnboardingPrefs;
 import com.android.quickstep.util.ScalingWorkspaceRevealAnim;
@@ -289,6 +290,7 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
     private HotseatPredictionController mHotseatPredictionController;
     private LauncherDepthController mDepthController;
     private QuickstepTransitionManager mAppTransitionManager;
+    private FreeformCloseAnimator mFreeformCloseAnimator;
 
     private OverviewActionsView<?> mActionsView;
     private SysUIConnectionTracker mSysUIConnectionTracker;
@@ -697,6 +699,10 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
 
     @Override
     public void onDestroy() {
+        if (mFreeformCloseAnimator != null) {
+            mFreeformCloseAnimator.unregister();
+            mFreeformCloseAnimator = null;
+        }
         if (!LauncherPrefs.SHOW_STATUS_BAR.get(this)) {
             getStateManager().removeStateListener(noStatusBarStateListener);
         }
@@ -848,6 +854,8 @@ public class QuickstepLauncher extends Launcher implements RecentsViewContainer,
                     savedInstanceState.getIBinder(PENDING_SPLIT_SELECT_INFO));
         }
         initUnfoldTransitionProgressProvider();
+        mFreeformCloseAnimator = new FreeformCloseAnimator(this);
+        mFreeformCloseAnimator.register();
         mViewCapture = ViewCaptureFactory.getInstance(this).startCapture(getWindow());
         getWindow().addPrivateFlags(PRIVATE_FLAG_OPTIMIZE_MEASURE);
         QuickstepOnboardingPrefs.setup(this);
