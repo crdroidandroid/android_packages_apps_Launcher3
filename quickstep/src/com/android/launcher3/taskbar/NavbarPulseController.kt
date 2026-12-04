@@ -95,6 +95,10 @@ class NavbarPulseController(
         removeSurfaceView()
     }
 
+    fun setNavButtonsTranslationY(translationY: Float) {
+        surfaceView?.translationY = -translationY
+    }
+
     fun setImeVisible(visible: Boolean) {
         if (imeVisible == visible) return
         imeVisible = visible
@@ -131,6 +135,7 @@ class NavbarPulseController(
                 ViewGroup.LayoutParams.MATCH_PARENT,
             ),
         )
+        sv.translationY = -navButtonsView.translationY
         surfaceView = sv
     }
 
