@@ -234,12 +234,19 @@ public class PrivateProfileManager extends UserProfileManager {
         Trace.beginSection("PrivateProfileManager#reset");
         // Ensure the state of the header view is what it should be before animating.
         updateView();
-        getMainRecyclerView().setChildAttachedConsumer(null);
+        AllAppsRecyclerView mainRecyclerView = getMainRecyclerView();
         int previousState = getCurrentState();
         boolean isEnabled = !mAllApps.getAppsStore()
                 .hasModelFlag(FLAG_PRIVATE_PROFILE_QUIET_MODE_ENABLED);
         int updatedState = isEnabled ? STATE_ENABLED : STATE_DISABLED;
         setCurrentState(updatedState);
+        // The paged drawer style may have no main list to animate.
+        if (mainRecyclerView == null) {
+            mIsStateTransitioning = false;
+            Trace.endSection();
+            return;
+        }
+        mainRecyclerView.setChildAttachedConsumer(null);
         if (Flags.privateSpaceAddFloatingMaskView()) {
             mFloatingMaskView = null;
         }
