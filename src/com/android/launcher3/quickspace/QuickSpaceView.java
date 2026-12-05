@@ -22,6 +22,7 @@ import android.text.Layout;
 import android.text.TextUtils;
 import android.text.TextUtils.TruncateAt;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.util.SparseArray;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -83,7 +84,13 @@ public class QuickSpaceView extends FrameLayout implements OnDataListener {
     public QuickSpaceView(Context context, AttributeSet set) {
         super(context, set);
         if (!LauncherPrefs.SHOW_QUICKSPACE.get(context)) return;
-        mController = new QuickspaceController(context);
+        try {
+            mController = new QuickspaceController(context);
+        } catch (LinkageError e) {
+            // Keep the workspace usable if the controller fails to load.
+            Log.e(TAG, "Failed to create quickspace controller", e);
+            return;
+        }
         mColorStateList = ColorStateList.valueOf(Themes.getAttrColor(getContext(), R.attr.workspaceTextColor));
         mQuickspaceBackgroundRes = R.drawable.bg_quickspace;
         setClipChildren(false);
