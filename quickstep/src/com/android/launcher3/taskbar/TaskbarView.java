@@ -1559,10 +1559,11 @@ public class TaskbarView extends FrameLayout implements FolderIcon.FolderIconPar
                 child.layout(iconStart, mIconLayoutBounds.top, iconEnd, mIconLayoutBounds.bottom);
                 iconEnd = iconStart - mLayoutItemMarginLeftRight;
             } else if (child == mTaskbarDividerContainer) {
-                iconEnd += mLayoutItemMarginLeftRight;
+                int dividerOverlap = getDividerOverlap();
+                iconEnd += mLayoutItemMarginLeftRight + dividerOverlap;
                 int iconStart = iconEnd - mTaskbarDividerContainer.getSpaceNeeded();
                 child.layout(iconStart, mIconLayoutBounds.top, iconEnd, mIconLayoutBounds.bottom);
-                iconEnd = iconStart + mLayoutItemMarginLeftRight;
+                iconEnd = iconStart + mLayoutItemMarginLeftRight + dividerOverlap;
             } else if (child instanceof TaskbarPinnedAppIconContainer tic) {
                 iconEnd -= mLayoutItemMarginLeftRight;
                 int iconStart = iconEnd - tic.getSpaceNeeded();
@@ -1697,6 +1698,16 @@ public class TaskbarView extends FrameLayout implements FolderIcon.FolderIconPar
         return Math.max(mMinItemMarginLeftRight, Math.min(margin, mItemMarginLeftRight));
     }
 
+    /** Halves the space around the divider on phones. */
+    private int getDividerOverlap() {
+        if (!mActivityContext.getDeviceProfile().getDeviceProperties().isPhone()
+                || mTaskbarDividerContainer.getParent() != this
+                || mTaskbarDividerContainer.getVisibility() == View.GONE) {
+            return 0;
+        }
+        return mTaskbarDividerContainer.getSpaceNeeded() / 4;
+    }
+
     /**
      * Returns the space used by the icons.
      */
@@ -1720,6 +1731,8 @@ public class TaskbarView extends FrameLayout implements FolderIcon.FolderIconPar
             // All Apps icon, divider icon, and first app icon in taskbar
             iconLayoutBoundsWidth -= itemMarginLeftRight * 4;
         }
+
+        iconLayoutBoundsWidth -= getDividerOverlap() * 2;
 
         // The all apps button container gets offset horizontally, reducing the overall taskbar
         // view size.
