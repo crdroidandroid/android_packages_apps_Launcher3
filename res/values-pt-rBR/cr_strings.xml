@@ -446,10 +446,10 @@
     <string name="rename_app_label">Renomear</string>
     <string name="rename_app_title">Insira nome do aplicativo</string>
     <string name="app_renamed_successfully">Aplicativo renomeado</string>
-    <string name="rename_app_empty_error">App name cannot be empty</string>
+    <string name="rename_app_empty_error">O nome do app não pode estar vazio</string>
     <string name="rename_app_length_error">Nome do aplicativo deve ter %1$d caracteres ou menos</string>
-    <string name="rename_app_reset">Reset</string>
-    <string name="rename_app_reset_message">Name reset to original</string>
+    <string name="rename_app_reset">Redefinir</string>
+    <string name="rename_app_reset_message">Redefinir nome para o original</string>
     <!-- App launch blur -->
     <string name="pref_app_launch_blur_title">Desfoque ao abrir app</string>
     <string name="pref_app_launch_blur_summary">Show blur effect when launching apps</string>
