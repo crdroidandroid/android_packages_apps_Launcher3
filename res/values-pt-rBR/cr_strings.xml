@@ -433,15 +433,15 @@
     <string name="app_drawer_sort_install_date">Ordenar por data de instalação</string>
     <string name="app_drawer_sort_usage">Ordenar por uso</string>
     <!-- Color Picker -->
-    <string name="color_picker_title">Select color</string>
+    <string name="color_picker_title">Selecionar uma cor</string>
     <string name="color_picker_select">Selecionar</string>
-    <string name="color_picker_reset">Reset to default</string>
+    <string name="color_picker_reset">Redefinir para o padrão</string>
     <string name="color_picker_presets">Presets</string>
     <string name="color_picker_hex_rgb">Hex (#RRGGBB)</string>
     <string name="color_picker_hex_argb">Hex (#AARRGGBB)</string>
-    <string name="color_picker_hex_invalid">Enter a valid hex color</string>
+    <string name="color_picker_hex_invalid">Insira uma cor hexadecimal válida</string>
     <string name="color_picker_current_color">Current color</string>
-    <string name="color_picker_new_color">New color</string>
+    <string name="color_picker_new_color">Nova cor</string>
     <!-- App drawer background color -->
     <string name="pref_app_drawer_custom_color_title">Cor de fundo personalizada</string>
     <string name="pref_app_drawer_custom_color_summary">Usar uma cor personalizada para o fundo da gaveta de aplicativos</string>
