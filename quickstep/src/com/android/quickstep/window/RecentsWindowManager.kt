@@ -558,6 +558,7 @@ constructor(
             AbstractFloatingView.closeAllOpenViews(this, /* animate= */ false)
             recentsView?.viewRootImpl?.touchModeChanged(true)
             windowRootView.visibility = View.GONE
+            SecondaryDisplayLauncher.setHiddenByRecents(displayId, false)
             AccessibilityManagerCompat.sendTestProtocolEventToTest(
                 this,
                 LAUNCHER_ACTIVITY_LOST_WINDOW_FOCUS_MESSAGE,

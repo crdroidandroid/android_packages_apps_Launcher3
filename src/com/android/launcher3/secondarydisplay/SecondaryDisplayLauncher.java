@@ -290,6 +290,10 @@ public class SecondaryDisplayLauncher extends BaseActivity implements BgDataMode
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        WeakReference<SecondaryDisplayLauncher> ref = sInstances.get(mDisplayId);
+        if (ref != null && ref.get() == this) {
+            sInstances.remove(mDisplayId);
+        }
         mSecondaryDisplayDelegate.onDestroy();
         mModel.removeCallbacks(this);
         mWallpaperManager.removeOnColorsChangedListener(mWallpaperColorsListener);
