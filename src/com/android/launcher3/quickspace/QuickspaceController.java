@@ -193,6 +193,9 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         if (!mOmniRegistered) {
             mWeatherClient.addObserver(mContext, this);
             mOmniRegistered = true;
+        } else if (mWeatherInfo != null) {
+            // Already kept fresh by the update broadcasts.
+            return;
         }
         queryAndUpdateWeather();
     }
