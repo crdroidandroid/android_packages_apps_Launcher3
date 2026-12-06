@@ -73,6 +73,8 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
     private String mSeraphixText;
     private String mSeraphixCondition;
     private Bitmap mSeraphixBitmap;
+    private Bitmap mWeatherIconBitmap;
+    private Drawable mWeatherIconDrawable;
 
     private SmartspaceWeatherSource mSmartspace;
 
@@ -259,6 +261,8 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         mSeraphixText = null;
         mSeraphixCondition = null;
         mSeraphixBitmap = null;
+        mWeatherIconBitmap = null;
+        mWeatherIconDrawable = null;
     }
 
     // Drop a widget id kept from an earlier session once Google weather is unused.
@@ -384,8 +388,12 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         if (mProvider == WeatherProvider.SERAPHIX) {
             final Bitmap bitmap = hasSmartspaceWeather()
                     ? mSmartspace.getIcon() : mSeraphixBitmap;
-            return bitmap != null
-                    ? new BitmapDrawable(mContext.getResources(), bitmap) : null;
+            if (bitmap != mWeatherIconBitmap) {
+                mWeatherIconBitmap = bitmap;
+                mWeatherIconDrawable = bitmap != null
+                        ? new BitmapDrawable(mContext.getResources(), bitmap) : null;
+            }
+            return mWeatherIconDrawable;
         } else {
             return mConditionImage;
         }
