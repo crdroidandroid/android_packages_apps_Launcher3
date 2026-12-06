@@ -23,11 +23,12 @@ import com.android.launcher3.LauncherPrefs;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.Workspace;
 
+import java.lang.ref.WeakReference;
+
 /**
  * Utility class to handle wallpaper scrolling along with workspace.
  */
-public class WallpaperOffsetInterpolator implements
-        SharedPreferences.OnSharedPreferenceChangeListener {
+public class WallpaperOffsetInterpolator {
 
     private static final int[] sTempInt = new int[2];
     private static final String TAG = "WPOffsetInterpolator";
@@ -46,6 +47,7 @@ public class WallpaperOffsetInterpolator implements
     private boolean mLockedToDefaultPage;
     private int mNumScreens;
     private SharedPreferences mPrefs;
+    private final PrefListener mPrefListener = new PrefListener(this);
 
     private boolean mAllowScrolling;
 
@@ -58,7 +60,7 @@ public class WallpaperOffsetInterpolator implements
         mHandler = new OffsetHandler(workspace.getContext());
         mAllowScrolling = LauncherPrefs.WALLPAPER_SCROLLING.get(workspace.getContext());
         mPrefs = LauncherPrefs.getPrefs(workspace.getContext());
-        mPrefs.registerOnSharedPreferenceChangeListener(this);
+        mPrefs.registerOnSharedPreferenceChangeListener(mPrefListener);
     }
 
     /**
@@ -78,13 +80,28 @@ public class WallpaperOffsetInterpolator implements
             mRegistered = false;
         }
         mHandler.removeCallbacksAndMessages(null);
-        mPrefs.unregisterOnSharedPreferenceChangeListener(this);
+        mPrefs.unregisterOnSharedPreferenceChangeListener(mPrefListener);
     }
 
-    @Override
-    public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+    private void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
         if (LauncherPrefs.WALLPAPER_SCROLLING.getSharedPrefKey().equals(key)) {
             mAllowScrolling = prefs.getBoolean(key, true);
+        }
+    }
+
+    // Pending pref writes snapshot their listeners, so don't let them pin the launcher.
+    private static class PrefListener
+            implements SharedPreferences.OnSharedPreferenceChangeListener {
+        private final WeakReference<WallpaperOffsetInterpolator> mRef;
+
+        PrefListener(WallpaperOffsetInterpolator interpolator) {
+            mRef = new WeakReference<>(interpolator);
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences prefs, String key) {
+            WallpaperOffsetInterpolator interpolator = mRef.get();
+            if (interpolator != null) interpolator.onSharedPreferenceChanged(prefs, key);
         }
     }
 
