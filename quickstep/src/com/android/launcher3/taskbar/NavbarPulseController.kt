@@ -32,6 +32,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.FrameLayout
+import com.android.launcher3.R
 import com.android.quickstep.SystemUiProxy
 import java.lang.ref.WeakReference
 import java.util.function.Consumer
@@ -39,6 +40,7 @@ import java.util.function.Consumer
 class NavbarPulseController(
     private val context: TaskbarActivityContext,
     private val navButtonsView: ViewGroup,
+    private val isPhoneMode: Boolean,
     private val runningListener: Consumer<Boolean>,
 ) {
     private val handler = Handler(Looper.getMainLooper())
@@ -123,7 +125,7 @@ class NavbarPulseController(
     }
 
     private fun addSurfaceView() {
-        val sv = PulseSurfaceView(context, ::updateHost)
+        val sv = PulseSurfaceView(context, isPhoneMode, ::updateHost)
         sv.holder.setFormat(PixelFormat.TRANSLUCENT)
         sv.holder.addCallback(holderCallback)
         sv.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
@@ -134,7 +136,12 @@ class NavbarPulseController(
             0,
             FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT,
+                if (isPhoneMode) {
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                } else {
+                    context.resources.getDimensionPixelSize(R.dimen.taskbar_stashed_size)
+                },
+                Gravity.BOTTOM,
             ),
         )
         sv.translationY = -navButtonsView.translationY
@@ -249,8 +256,11 @@ class NavbarPulseController(
         }
     }
 
-    private class PulseSurfaceView(context: Context, private val onStateChanged: () -> Unit) :
-        SurfaceView(context) {
+    private class PulseSurfaceView(
+        context: Context,
+        private val canPunchThrough: Boolean,
+        private val onStateChanged: () -> Unit,
+    ) : SurfaceView(context) {
 
         var punchThrough = false
             set(value) {
@@ -260,7 +270,7 @@ class NavbarPulseController(
             }
 
         override fun dispatchDraw(canvas: Canvas) {
-            if (punchThrough) super.dispatchDraw(canvas)
+            if (punchThrough && canPunchThrough) super.dispatchDraw(canvas)
         }
 
         override fun onVisibilityAggregated(isVisible: Boolean) {
