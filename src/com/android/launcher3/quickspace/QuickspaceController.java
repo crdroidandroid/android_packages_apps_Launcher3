@@ -77,6 +77,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
     private SmartspaceWeatherSource mSmartspace;
 
     private final MediaSessionManagerHelper mMediaSessionHelper;
+    private final OnClickListener mLaunchMediaApp;
 
     private final Runnable mOnDataUpdatedRunnable = new Runnable() {
             @Override
@@ -130,6 +131,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         mConditionMap = initializeConditionMap();
         mEventsController = new QuickEventsController(mContext);
         mMediaSessionHelper = MediaSessionManagerHelper.Companion.getInstance(mContext);
+        mLaunchMediaApp = view -> mMediaSessionHelper.launchMediaApp();
     }
 
     private void decideWeatherProvider() {
@@ -565,11 +567,11 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
                 mediaMetadata.getString(MediaMetadata.METADATA_KEY_ARTIST) : "";
         String trackTitle = isPlaying && mediaMetadata != null ?
                 mediaMetadata.getString(MediaMetadata.METADATA_KEY_TITLE) : "";
-        Drawable mediaIcon = mMediaSessionHelper.getMediaAppIcon();
-        OnClickListener launchMediaApp =
-                view -> mMediaSessionHelper.launchMediaApp();
-        mEventsController.setMediaInfo(trackTitle, trackArtist, isPlaying,
-                mediaIcon, launchMediaApp);
+        Drawable mediaIcon = isPlaying ? mMediaSessionHelper.getMediaAppIcon() : null;
+        if (!mEventsController.setMediaInfo(trackTitle, trackArtist, isPlaying,
+                mediaIcon, mLaunchMediaApp)) {
+            return false;
+        }
         mEventsController.updateQuickEvents();
         return true;
     }

@@ -58,6 +58,9 @@ class MediaSessionManagerHelper private constructor(ctx: Context) {
 
     private var lastSavedPackageName: String? = null
 
+    private var cachedIconPackage: String? = null
+    private var cachedIcon: Drawable? = null
+
     private val mediaSessionManager: MediaSessionManager =
         context.getSystemService(MediaSessionManager::class.java)!!
 
@@ -187,6 +190,9 @@ class MediaSessionManagerHelper private constructor(ctx: Context) {
 
         _mediaMetadata.value = null
         _playbackState.value = null
+
+        cachedIconPackage = null
+        cachedIcon = null
     }
 
     private fun startHeartbeat() {
@@ -290,11 +296,15 @@ class MediaSessionManagerHelper private constructor(ctx: Context) {
 
     fun getMediaAppIcon(): Drawable? {
         val packageName = activeController?.packageName ?: return null
-        return try {
+        if (packageName == cachedIconPackage) return cachedIcon
+        val icon = try {
             context.packageManager.getApplicationIcon(packageName)
         } catch (_: PackageManager.NameNotFoundException) {
             null
         }
+        cachedIconPackage = packageName
+        cachedIcon = icon
+        return icon
     }
 
     fun isMediaControllerAvailable(): Boolean =

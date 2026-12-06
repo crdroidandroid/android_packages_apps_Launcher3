@@ -20,6 +20,7 @@ import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
 import android.icu.text.DateFormat;
 import android.icu.text.DisplayContext;
+import android.text.TextUtils;
 import android.view.View.OnClickListener;
 
 import androidx.core.content.ContextCompat;
@@ -232,13 +233,20 @@ public class QuickEventsController {
         return ThreadLocalRandom.current().nextInt(min, max + 1);
     }
 
-    public void setMediaInfo(String title, String artist, boolean activePlayback,
+    public boolean setMediaInfo(String title, String artist, boolean activePlayback,
             Drawable mediaIcon, OnClickListener launchMediaApp) {
+        if (mPlayingActive == activePlayback && mMediaIcon == mediaIcon
+                && mLaunchMediaApp == launchMediaApp
+                && TextUtils.equals(mNowPlayingTitle, title)
+                && TextUtils.equals(mNowPlayingArtist, artist)) {
+            return false;
+        }
         mNowPlayingTitle = title;
         mNowPlayingArtist = artist;
         mPlayingActive = activePlayback;
         mMediaIcon = mediaIcon;
         mLaunchMediaApp = launchMediaApp;
+        return true;
     }
 
     public boolean isNowPlaying() {
