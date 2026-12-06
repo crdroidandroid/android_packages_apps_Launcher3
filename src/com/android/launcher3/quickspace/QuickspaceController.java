@@ -123,10 +123,11 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
     }
 
     public QuickspaceController(Context context) {
-        mContext = context;
+        // Binder and singleton callbacks can outlive the activity.
+        mContext = context.getApplicationContext();
         mConditionMap = initializeConditionMap();
-        mEventsController = new QuickEventsController(context);
-        mMediaSessionHelper = MediaSessionManagerHelper.Companion.getInstance(context);
+        mEventsController = new QuickEventsController(mContext);
+        mMediaSessionHelper = MediaSessionManagerHelper.Companion.getInstance(mContext);
     }
 
     private void decideWeatherProvider() {
