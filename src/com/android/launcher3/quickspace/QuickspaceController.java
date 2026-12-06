@@ -347,7 +347,8 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         if (mProvider == WeatherProvider.SERAPHIX) {
             return hasSmartspaceWeather() || !TextUtils.isEmpty(mSeraphixText);
         } else {
-            return mWeatherClient != null && mWeatherClient.isOmniJawsEnabled(mContext);
+            // Set off the main thread; null when OmniJaws is disabled.
+            return mWeatherClient != null && mWeatherInfo != null;
         }
     }
 
