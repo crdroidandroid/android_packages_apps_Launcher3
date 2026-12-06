@@ -150,18 +150,20 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
 
         String pref = LauncherPrefs.SHOW_QUICKSPACE_WEATHER_PROVIDER.get(mContext);
         WeatherProvider target = WeatherProvider.SERAPHIX;
+        boolean seraphixBound = false;
         if ("seraphix".equals(pref)) {
             target = WeatherProvider.SERAPHIX;
         } else if ("auto".equals(pref)) {
             // Try seraphix first; if bind fails, fall back to OmniJaws
-            target = tryBindSeraphix(true) ? WeatherProvider.SERAPHIX : WeatherProvider.OMNIJAWS;
+            seraphixBound = tryBindSeraphix(true);
+            target = seraphixBound ? WeatherProvider.SERAPHIX : WeatherProvider.OMNIJAWS;
         } else if ("omnijaws".equals(pref)) {
             target = WeatherProvider.OMNIJAWS;
         }
-        switchProvider(target);
+        switchProvider(target, seraphixBound);
     }
 
-    private void switchProvider(WeatherProvider target) {
+    private void switchProvider(WeatherProvider target, boolean seraphixBound) {
         boolean changed = false;
 
         if (mProvider != target) {
@@ -176,7 +178,8 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         }
 
         // Bring up (or re-validate) the chosen provider
-        if (mProvider == WeatherProvider.SERAPHIX && !tryBindSeraphix(false)) {
+        if (mProvider == WeatherProvider.SERAPHIX && !seraphixBound
+                && !tryBindSeraphix(false)) {
             // fallback if bind fails at runtime
             mProvider = WeatherProvider.OMNIJAWS;
             changed = true;
