@@ -209,6 +209,12 @@ public class SysUiScrim implements View.OnAttachStateChangeListener,
     }
 
     public void release() {
+        // Called from the root's onDetachedFromWindow, before attach listeners are notified.
+        ScreenOnTracker.INSTANCE.get(mContainer.asContext()).removeListener(mScreenOnListener);
+        if (mRunningAnimator != null) {
+            mRunningAnimator.cancel();
+            mRunningAnimator = null;
+        }
         if (mAttachListenerAdded) {
             mRoot.removeOnAttachStateChangeListener(this);
             mAttachListenerAdded = false;
