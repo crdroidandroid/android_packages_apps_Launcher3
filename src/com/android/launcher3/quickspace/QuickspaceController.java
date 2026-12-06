@@ -18,6 +18,7 @@ package com.android.launcher3.quickspace;
 import static com.android.launcher3.util.Executors.MAIN_EXECUTOR;
 import static com.android.launcher3.util.Executors.UI_HELPER_EXECUTOR;
 
+import android.appwidget.AppWidgetHost;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
@@ -60,6 +61,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
     private boolean mMediaRegistered = false;
 
     private static final long PSA_UPDATE_DELAY_MS = 3 * 60 * 1000;
+    private static final int SERAPHIX_HOST_ID = 1022;
 
     private final Handler mHandler = MAIN_EXECUTOR.getHandler();
     private final Handler mBgHandler = UI_HELPER_EXECUTOR.getHandler();
@@ -138,6 +140,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
                 mProvider = null;
                 notifyListeners();
             }
+            releaseSeraphixHost();
             return;
         }
 
@@ -175,6 +178,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
             changed = true;
         }
         if (mProvider == WeatherProvider.OMNIJAWS) {
+            releaseSeraphixHost();
             addOmniJawsIfEnabled();
         } else if (mProvider == WeatherProvider.SERAPHIX) {
             startSmartspace();
@@ -196,7 +200,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
     private boolean tryBindSeraphix(boolean silent) {
         try {
             if (mSeraphix == null) {
-                mSeraphix = new SeraphixDataProvider(mContext, 1022,
+                mSeraphix = new SeraphixDataProvider(mContext, SERAPHIX_HOST_ID,
                     LauncherPrefs.SERAPHIX_HOLDER_ID.get(mContext));
                 mSeraphix.setOnDataUpdated(mSeraphixListener);
             }
@@ -234,17 +238,31 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
     }
 
     private void unbindSeraphix() {
+        unbindSeraphix(true);
+    }
+
+    // Keep the widget id on lifecycle teardown so the next bind reuses it.
+    private void unbindSeraphix(boolean deleteHost) {
         stopSmartspace();
         try {
             if (mSeraphix != null) {
                 mSeraphix.setOnDataUpdated(null);
-                mSeraphix.unbind();
+                mSeraphix.unbind(deleteHost);
             }
         } catch (Throwable ignored) {}
         mSeraphix = null;
         mSeraphixText = null;
         mSeraphixCondition = null;
         mSeraphixBitmap = null;
+    }
+
+    // Drop a widget id kept from an earlier session once Google weather is unused.
+    private void releaseSeraphixHost() {
+        if (LauncherPrefs.SERAPHIX_HOLDER_ID.get(mContext) < 0) return;
+        try {
+            new AppWidgetHost(mContext, SERAPHIX_HOST_ID).deleteHost();
+        } catch (Throwable ignored) {}
+        LauncherPrefs.get(mContext).put(LauncherPrefs.SERAPHIX_HOLDER_ID, -1);
     }
 
     private final DataProviderListener mSeraphixListener = card -> {
@@ -309,7 +327,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
             if (mProvider == WeatherProvider.OMNIJAWS) {
                 removeOmniIfRegistered();
             } else {
-                unbindSeraphix();
+                unbindSeraphix(false);
             }
             unregisterMediaController();
             removePendingCallbacks();
@@ -481,7 +499,7 @@ public class QuickspaceController implements OmniJawsClient.OmniJawsObserver,
         removePendingCallbacks();
         mListeners.clear();
         removeOmniIfRegistered();
-        unbindSeraphix();
+        unbindSeraphix(false);
         mProvider = null;
     }
 
