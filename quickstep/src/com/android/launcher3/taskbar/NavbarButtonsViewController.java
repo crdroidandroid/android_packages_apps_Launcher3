@@ -944,9 +944,6 @@ public class NavbarButtonsViewController implements TaskbarControllers.LoggableT
         mLastSetNavButtonTranslationY = normalTranslationY
                 + inAppDisplayAdjustmentTranslationY;
         mNavButtonsView.setTranslationY(mLastSetNavButtonTranslationY);
-        if (mNavbarPulseController != null) {
-            mNavbarPulseController.setNavButtonsTranslationY(mLastSetNavButtonTranslationY);
-        }
         notifyRecentsButtonPosition();
     }
 

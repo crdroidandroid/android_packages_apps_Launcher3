@@ -285,6 +285,7 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
     private boolean mIsNotificationShadeExpanded = false;
     // The size we should return to when we call setTaskbarWindowFullscreen(false)
     private int mLastRequestedNonFullscreenSize;
+    private int mNavbarPulseHeight;
     /**
      * When this is true, the taskbar window size is not updated. Requests to update the window
      * size are stored in {@link #mLastRequestedNonFullscreenSize} and will take effect after
@@ -1634,12 +1635,13 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
                 && mDeviceProfile.getDeviceProperties().getCanNavBarMove()
                 && (mDeviceProfile.getDeviceProperties().isLandscape() !=
                         mDeviceProfile.getDeviceProperties().isDefaultLandscape());
+        int windowSize = size == MATCH_PARENT ? size : getWindowSizeWithNavbarPulse(size);
         if ((landscapePhoneButtonNav ? mWindowLayoutParams.width : mWindowLayoutParams.height)
-                == size || mIsDestroyed) {
+                == windowSize || mIsDestroyed) {
             return;
         }
         if (size == MATCH_PARENT) {
-            size = mDeviceProfile.getDeviceProperties().getHeightPx();
+            windowSize = mDeviceProfile.getDeviceProperties().getHeightPx();
         } else {
             mLastRequestedNonFullscreenSize = size;
             if (isTaskbarWindowFullscreen() || mIsTaskbarSizeFrozenForAnimatingBubble) {
@@ -1653,20 +1655,31 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
             }
         }
         if (landscapePhoneButtonNav) {
-            mWindowLayoutParams.width = size;
+            mWindowLayoutParams.width = windowSize;
             for (int rot = Surface.ROTATION_0; rot <= Surface.ROTATION_270; rot++) {
-                mWindowLayoutParams.paramsForRotation[rot].width = size;
+                mWindowLayoutParams.paramsForRotation[rot].width = windowSize;
             }
         } else {
-            mWindowLayoutParams.height = size;
+            mWindowLayoutParams.height = windowSize;
             for (int rot = Surface.ROTATION_0; rot <= Surface.ROTATION_270; rot++) {
-                mWindowLayoutParams.paramsForRotation[rot].height = size;
+                mWindowLayoutParams.paramsForRotation[rot].height = windowSize;
             }
         }
         mControllers.runAfterInit(
                 mControllers.taskbarInsetsController
                         ::onTaskbarOrBubblebarWindowHeightOrInsetsChanged);
         notifyUpdateLayoutParams();
+    }
+
+    /** Grows the non-fullscreen window to fit the navbar pulse, 0 to stop. */
+    public void setNavbarPulseHeight(int height) {
+        if (mNavbarPulseHeight == height) return;
+        mNavbarPulseHeight = height;
+        setTaskbarWindowSize(mLastRequestedNonFullscreenSize);
+    }
+
+    private int getWindowSizeWithNavbarPulse(int size) {
+        return mNavbarPulseHeight > 0 && size > 0 ? Math.max(size, mNavbarPulseHeight) : size;
     }
 
     /**

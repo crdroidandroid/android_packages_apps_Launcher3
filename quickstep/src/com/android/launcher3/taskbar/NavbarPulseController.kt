@@ -19,6 +19,7 @@ import android.content.Context
 import android.database.ContentObserver
 import android.graphics.Canvas
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.os.Bundle
 import android.os.Handler
 import android.os.IRemoteCallback
@@ -33,9 +34,11 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.FrameLayout
 import com.android.launcher3.R
+import com.android.launcher3.views.BaseDragLayer
 import com.android.quickstep.SystemUiProxy
 import java.lang.ref.WeakReference
 import java.util.function.Consumer
+import kotlin.math.roundToInt
 
 class NavbarPulseController(
     private val context: TaskbarActivityContext,
@@ -45,9 +48,11 @@ class NavbarPulseController(
 ) {
     private val handler = Handler(Looper.getMainLooper())
     private val systemUiProxy = SystemUiProxy.INSTANCE.get(context)
+    private val isGestureNav = context.isGestureNav
 
     private var surfaceView: PulseSurfaceView? = null
     private var surfaceCallback: SurfaceCallback? = null
+    private val visibleRect = Rect()
     private var imeVisible = false
     private var destroyed = false
 
@@ -99,10 +104,6 @@ class NavbarPulseController(
         removeSurfaceView()
     }
 
-    fun setNavButtonsTranslationY(translationY: Float) {
-        surfaceView?.translationY = -translationY
-    }
-
     fun setImeVisible(visible: Boolean) {
         if (imeVisible == visible) return
         imeVisible = visible
@@ -131,21 +132,36 @@ class NavbarPulseController(
         sv.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         sv.addOnAttachStateChangeListener(attachListener)
         sv.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateHost() }
-        navButtonsView.addView(
-            sv,
-            0,
-            FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                if (isPhoneMode) {
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                } else {
-                    context.resources.getDimensionPixelSize(R.dimen.taskbar_stashed_size)
+        if (isGestureNav) {
+            // Gesture nav bar is always at the bottom, so draw a taller strip above the handle.
+            val height = gesturePulseHeight()
+            val dragLayer = context.dragLayer
+            dragLayer.addView(
+                sv,
+                dragLayer.indexOfChild(navButtonsView) + 1,
+                BaseDragLayer.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height).apply {
+                    gravity = Gravity.BOTTOM
+                    ignoreInsets = true
                 },
-                Gravity.BOTTOM,
-            ),
-        )
-        sv.translationY = -navButtonsView.translationY
+            )
+            context.setNavbarPulseHeight(height)
+        } else {
+            navButtonsView.addView(
+                sv,
+                0,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                ),
+            )
+        }
         surfaceView = sv
+    }
+
+    private fun gesturePulseHeight(): Int {
+        val res = context.resources
+        return res.getDimensionPixelSize(R.dimen.taskbar_stashed_size) +
+            (GESTURE_EXTRA_HEIGHT_DP * res.displayMetrics.density).roundToInt()
     }
 
     private fun removeSurfaceView() {
@@ -154,7 +170,8 @@ class NavbarPulseController(
         surfaceView = null
         sv.holder.removeCallback(holderCallback)
         sv.removeOnAttachStateChangeListener(attachListener)
-        navButtonsView.removeView(sv)
+        (sv.parent as? ViewGroup)?.removeView(sv)
+        if (isGestureNav) context.setNavbarPulseHeight(0)
     }
 
     private fun requestSurface() {
@@ -214,7 +231,8 @@ class NavbarPulseController(
         val height = sv.height
         val gravity = barGravity(sv, width, height)
         val visible =
-            sv.isShown && sv.windowVisibility == View.VISIBLE && !imeVisible
+            sv.isShown && sv.windowVisibility == View.VISIBLE && !imeVisible &&
+                sv.getGlobalVisibleRect(visibleRect)
         if (width == lastWidth && height == lastHeight && gravity == lastGravity &&
             visible == lastVisible) {
             return
@@ -287,5 +305,6 @@ class NavbarPulseController(
     companion object {
         private const val KEY_SURFACE_PACKAGE = "surface_package"
         private const val KEY_RUNNING = "running"
+        private const val GESTURE_EXTRA_HEIGHT_DP = 32f
     }
 }
