@@ -406,12 +406,12 @@ Remember the Lineage of the Unicorn</item>
     <string name="icon_shape_apply">اعمال</string>
     <string name="icon_shape_reshape_pack_title">متناسب‌سازی بسته نماد ها طبق شکل</string>
     <string name="icon_shape_reshape_pack_summary">نمادهای مجموعه را روی پس‌زمینه‌ای هماهنگ و در قالبِ شکلِ آیکونِ انتخاب‌شده قرار دهید</string>
-    <string name="icon_shape_unavailable_pack_summary">Turn on \u201cFit icon pack icons to shape\u201d in Icon pack to use with this icon pack</string>
-    <string name="folder_shape_title">Folder shape</string>
-    <string name="folder_shape_match_icon">Match icon shape</string>
-    <string name="folder_shape_custom_title">Custom folder shape</string>
-    <string name="folder_shape_custom_create">Create custom folder shape</string>
-    <string name="folder_shape_custom_edit">Edit custom folder shape</string>
+    <string name="icon_shape_unavailable_pack_summary">در بخش \u201cبسته نماد، گزینه تطبیق آیکون‌های بسته آیکون\u201d با شکل را فعال کنید تا بتوانید از این بسته آیکون استفاده نمایید</string>
+    <string name="folder_shape_title">شکل پوشه</string>
+    <string name="folder_shape_match_icon">مطابقت شکل نماد</string>
+    <string name="folder_shape_custom_title">شکل سفارشی پوشه</string>
+    <string name="folder_shape_custom_create">ایجاد شکل سفارشی پوشه</string>
+    <string name="folder_shape_custom_edit">ویرایش شکل سفارشی پوشه</string>
     <!-- Wallpaper carousel -->
     <string name="wallpaper_carousel_title">تصویر زمینه چرخشی</string>
     <string name="wallpaper_carousel_summary">تغییر سریع تصویر زمینه از منوی فشار طولانی</string>
@@ -466,21 +466,21 @@ Remember the Lineage of the Unicorn</item>
     <string name="unlock_app">برنامه قفل‌ نشده در برنامه‌های اخیر</string>
     <string name="lock_app">برنامه قفل‌شده در برنامه‌های اخیر</string>
     <!-- Page transition -->
-    <string name="page_transition_title">Transition effect</string>
-    <string name="page_transition_none">None</string>
-    <string name="page_transition_simple">Simple</string>
-    <string name="page_transition_cube">Cube</string>
-    <string name="page_transition_card_stack">Card stack</string>
-    <string name="page_transition_tablet">Tablet</string>
-    <string name="page_transition_revolving_door">Revolving door</string>
-    <string name="page_transition_flip">Flip</string>
-    <string name="page_transition_flip_vertical">Flip vertical</string>
-    <string name="page_transition_in_and_out">In and out</string>
-    <string name="page_transition_accordion">Accordion</string>
-    <string name="page_transition_glass">Glass</string>
-    <string name="page_transition_wipe">Wipe</string>
-    <string name="page_transition_zoom_fade">Zoom fade</string>
-    <string name="page_transition_throw">Throw</string>
+    <string name="page_transition_title">تغییر حالت</string>
+    <string name="page_transition_none">هیچ‌کدام</string>
+    <string name="page_transition_simple">ساده</string>
+    <string name="page_transition_cube">مکعب</string>
+    <string name="page_transition_card_stack">دسته کارت</string>
+    <string name="page_transition_tablet">تبلت</string>
+    <string name="page_transition_revolving_door">درِ گردان</string>
+    <string name="page_transition_flip">تلنگر</string>
+    <string name="page_transition_flip_vertical">تلنگر عمودی</string>
+    <string name="page_transition_in_and_out">ورود و خروج</string>
+    <string name="page_transition_accordion">آکوردئون</string>
+    <string name="page_transition_glass">شیشه</string>
+    <string name="page_transition_wipe">پاک‌سازی</string>
+    <string name="page_transition_zoom_fade">محو شدن با زوم</string>
+    <string name="page_transition_throw">پرت کردن</string>
     <!-- Long press option of an app drawer folder -->
-    <string name="all_apps_remove_folder">Remove folder</string>
+    <string name="all_apps_remove_folder">حذف پوشه</string>
 </resources>
