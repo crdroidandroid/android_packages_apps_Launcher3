@@ -100,10 +100,10 @@
     <string name="meow_shape_title">میو</string>
     <string name="samsung_style_shape_title">سبک سامسونگ</string>
     <string name="stretched_shape_title">کشیده</string>
-    <string name="diamond_shape_title">Diamond</string>
-    <string name="egg_shape_title">Egg</string>
-    <string name="very_sunny_shape_title">Very sunny</string>
-    <string name="complex_clover_shape_title">Complex clover</string>
+    <string name="diamond_shape_title">الماس</string>
+    <string name="egg_shape_title">تخم</string>
+    <string name="very_sunny_shape_title">خیلی آفتابی</string>
+    <string name="complex_clover_shape_title">شبدر مرکب</string>
     <!-- Open keyboard -->
     <string name="drawer_open_keyboard_title">برای جستجو انگشت خود را بکشید</string>
     <string name="drawer_open_keyboard_summary">هر زمان که کشوی برنامه نمایان شد، صفحه کلید را باز کنید</string>
@@ -112,8 +112,8 @@
     <!-- Font size -->
     <string name="font_size_title">اندازه قلم</string>
     <!-- Icon and font size -->
-    <string name="icon_font_size_title">Icon and font size</string>
-    <string name="icon_font_size_summary">Icons %1$s, text %2$s</string>
+    <string name="icon_font_size_title">اندازه نماد و قلم</string>
+    <string name="icon_font_size_summary">نماد %1$s، متن %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">استفاده از برچسب دو خطی برای نام برنامه</string>
     <!-- Row Height -->
@@ -374,7 +374,7 @@ Remember the Lineage of the Unicorn</item>
     <string name="quick_event_weather_mist">مه آلود</string>
     <string name="quick_event_weather_city_title">موقعیت فعلی</string>
     <string name="quick_event_weather_city_summary">نمایش مکان آب و هوای جاری</string>
-    <string name="quick_event_weather_city_summary_unavailable">Not available with Google weather</string>
+    <string name="quick_event_weather_city_summary_unavailable">در سرویس آب‌وهوای گوگل در دسترس نیست</string>
     <string name="quick_event_weather_text_title">وضعیت فعلی</string>
     <string name="quick_event_weather_text_summary">نمایش خلاصه وضعیت آب و هوای فعلی</string>
     <!-- Auto-hide page indicator dots -->
@@ -389,23 +389,23 @@ Remember the Lineage of the Unicorn</item>
     <string name="icon_pack_add">نصب بیشتر</string>
     <string name="icon_pack_no_market">هیچ فروشگاه برنامه در دسترس نیست</string>
     <!-- Icon shape -->
-    <string name="icon_shape_title">Icon shape</string>
-    <string name="icon_shape_default_label">System default</string>
-    <string name="icon_shape_custom">Custom</string>
+    <string name="icon_shape_title">شکل نماد</string>
+    <string name="icon_shape_default_label">پیش‌فرض سیستم</string>
+    <string name="icon_shape_custom">سفارشی</string>
     <string name="icon_shape_presets">پیش‌تنظیم‌ها</string>
-    <string name="icon_shape_custom_create">Create custom shape</string>
-    <string name="icon_shape_custom_edit">Edit custom shape</string>
-    <string name="icon_shape_custom_title">Custom shape</string>
-    <string name="icon_shape_corner_top_left">Top left</string>
-    <string name="icon_shape_corner_top_right">Top right</string>
-    <string name="icon_shape_corner_bottom_left">Bottom left</string>
-    <string name="icon_shape_corner_bottom_right">Bottom right</string>
-    <string name="icon_shape_corner_round">Round</string>
-    <string name="icon_shape_corner_smooth">Smooth</string>
-    <string name="icon_shape_corner_cut">Cut</string>
-    <string name="icon_shape_apply">Apply</string>
-    <string name="icon_shape_reshape_pack_title">Fit icon pack icons to shape</string>
-    <string name="icon_shape_reshape_pack_summary">Place icon pack icons on a matching background in the selected icon shape</string>
+    <string name="icon_shape_custom_create">ایجاد شکل سفارشی</string>
+    <string name="icon_shape_custom_edit">ویرایش شکل سفارشی</string>
+    <string name="icon_shape_custom_title">شکل سفارشی</string>
+    <string name="icon_shape_corner_top_left">بالا چپ</string>
+    <string name="icon_shape_corner_top_right">بالا راست</string>
+    <string name="icon_shape_corner_bottom_left">پایین چپ</string>
+    <string name="icon_shape_corner_bottom_right">پایین راست</string>
+    <string name="icon_shape_corner_round">گرد</string>
+    <string name="icon_shape_corner_smooth">صاف</string>
+    <string name="icon_shape_corner_cut">بریده</string>
+    <string name="icon_shape_apply">اعمال</string>
+    <string name="icon_shape_reshape_pack_title">متناسب‌سازی بسته نماد ها طبق شکل</string>
+    <string name="icon_shape_reshape_pack_summary">نمادهای مجموعه را روی پس‌زمینه‌ای هماهنگ و در قالبِ شکلِ آیکونِ انتخاب‌شده قرار دهید</string>
     <string name="icon_shape_unavailable_pack_summary">Turn on \u201cFit icon pack icons to shape\u201d in Icon pack to use with this icon pack</string>
     <string name="folder_shape_title">Folder shape</string>
     <string name="folder_shape_match_icon">Match icon shape</string>
