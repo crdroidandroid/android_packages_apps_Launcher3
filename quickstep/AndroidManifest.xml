@@ -130,6 +130,11 @@
             </intent-filter>
         </provider>
 
+        <provider android:name="com.android.quickstep.HeapDumpProvider"
+             android:authorities="${applicationId}.heapdump"
+             android:permission="android.permission.DUMP"
+             android:exported="true"/>
+
         <!-- FileProvider used for sharing images. -->
         <provider android:name="androidx.core.content.FileProvider"
              android:authorities="${applicationId}.overview.fileprovider"
