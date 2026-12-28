@@ -21,9 +21,7 @@ import android.graphics.Canvas
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.os.Bundle
-import android.os.Handler
 import android.os.IRemoteCallback
-import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
 import android.view.SurfaceControlViewHost.SurfacePackage
@@ -34,6 +32,7 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.FrameLayout
 import com.android.launcher3.R
+import com.android.launcher3.util.Executors.getTaskbarUiThread
 import com.android.launcher3.views.BaseDragLayer
 import com.android.quickstep.SystemUiProxy
 import java.lang.ref.WeakReference
@@ -46,7 +45,7 @@ class NavbarPulseController(
     private val isPhoneMode: Boolean,
     private val runningListener: Consumer<Boolean>,
 ) {
-    private val handler = Handler(Looper.getMainLooper())
+    private val handler = getTaskbarUiThread().handler
     private val systemUiProxy = SystemUiProxy.INSTANCE.get(context)
     private val isGestureNav = context.isGestureNav
 
@@ -66,7 +65,7 @@ class NavbarPulseController(
             override fun onChange(selfChange: Boolean) = updateEnabled()
         }
 
-    private val proxyStateListener = Runnable { requestSurface() }
+    private val proxyStateListener = Runnable { handler.post(::requestSurface) }
 
     private val holderCallback =
         object : SurfaceHolder.Callback {
