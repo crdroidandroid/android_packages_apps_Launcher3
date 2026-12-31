@@ -128,6 +128,21 @@ class ShapeDelegateTest {
             .isLessThan(animationTestSize)
     }
 
+    @Test
+    fun `generic shape reveal ends at an offset rect`() {
+        val target = TestClipView()
+        val endRect = Rect(1000, 100, 2000, 900)
+        GenericPathShape(FOUR_SIDED_COOKIE)
+            .createRevealAnimator(target, Rect(1400, 400, 1600, 600), endRect, 50f, false)
+            .setCurrentFraction(1f)
+
+        val bounds = RectF().also { target.currentClip!!.path.computeBounds(it, true) }
+        assertThat(bounds.left).isWithin(1f).of(1000f)
+        assertThat(bounds.top).isWithin(1f).of(100f)
+        assertThat(bounds.right).isWithin(1f).of(2000f)
+        assertThat(bounds.bottom).isWithin(1f).of(900f)
+    }
+
     private fun roundedRectPath(factor: Float) =
         Path().apply {
             val r = factor * DEFAULT_PATH_SIZE / 2

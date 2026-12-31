@@ -409,8 +409,8 @@ interface ShapeDelegate {
             RoundedPolygon.rectangle(
                 width = right - left,
                 height = bottom - top,
-                centerX = (right - left) / 2,
-                centerY = (bottom - top) / 2,
+                centerX = (left + right) / 2,
+                centerY = (top + bottom) / 2,
                 rounding = CornerRounding(cornerR),
             )
     }
