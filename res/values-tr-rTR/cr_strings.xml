@@ -113,7 +113,7 @@
     <string name="font_size_title">Yazı tipi boyutu</string>
     <!-- Icon and font size -->
     <string name="icon_font_size_title">Simge ve yazı büyüklüğü</string>
-    <string name="icon_font_size_summary">Icons %1$s, text %2$s</string>
+    <string name="icon_font_size_summary">Simgeler %1$s, metin %2$s</string>
     <!-- App label -->
     <string name="icon_two_lines_title">Uygulama etiketi için iki satır kullan</string>
     <!-- Row Height -->
@@ -368,7 +368,7 @@
     <string name="quick_event_weather_mist">Puslu</string>
     <string name="quick_event_weather_city_title">Mevcut konum</string>
     <string name="quick_event_weather_city_summary">Mevcut hava durumu konumunu göster</string>
-    <string name="quick_event_weather_city_summary_unavailable">Not available with Google weather</string>
+    <string name="quick_event_weather_city_summary_unavailable">Google Hava Durumu ile kullanılamaz</string>
     <string name="quick_event_weather_text_title">Geçerli durum</string>
     <string name="quick_event_weather_text_summary">Mevcut hava durumu özetini görüntüle</string>
     <!-- Auto-hide page indicator dots -->
@@ -383,29 +383,29 @@
     <string name="icon_pack_add">Daha fazla yükle</string>
     <string name="icon_pack_no_market">Kullanılabilir uygulama mağazası yok</string>
     <!-- Icon shape -->
-    <string name="icon_shape_title">Icon shape</string>
-    <string name="icon_shape_default_label">System default</string>
-    <string name="icon_shape_custom">Custom</string>
+    <string name="icon_shape_title">Simge şekli</string>
+    <string name="icon_shape_default_label">Sistem varsayılanı</string>
+    <string name="icon_shape_custom">Özel</string>
     <string name="icon_shape_presets">Önayarlar</string>
-    <string name="icon_shape_custom_create">Create custom shape</string>
-    <string name="icon_shape_custom_edit">Edit custom shape</string>
-    <string name="icon_shape_custom_title">Custom shape</string>
-    <string name="icon_shape_corner_top_left">Top left</string>
-    <string name="icon_shape_corner_top_right">Top right</string>
-    <string name="icon_shape_corner_bottom_left">Bottom left</string>
-    <string name="icon_shape_corner_bottom_right">Bottom right</string>
-    <string name="icon_shape_corner_round">Round</string>
-    <string name="icon_shape_corner_smooth">Smooth</string>
-    <string name="icon_shape_corner_cut">Cut</string>
-    <string name="icon_shape_apply">Apply</string>
-    <string name="icon_shape_reshape_pack_title">Fit icon pack icons to shape</string>
-    <string name="icon_shape_reshape_pack_summary">Place icon pack icons on a matching background in the selected icon shape</string>
-    <string name="icon_shape_unavailable_pack_summary">Turn on \u201cFit icon pack icons to shape\u201d in Icon pack to use with this icon pack</string>
-    <string name="folder_shape_title">Folder shape</string>
-    <string name="folder_shape_match_icon">Match icon shape</string>
-    <string name="folder_shape_custom_title">Custom folder shape</string>
-    <string name="folder_shape_custom_create">Create custom folder shape</string>
-    <string name="folder_shape_custom_edit">Edit custom folder shape</string>
+    <string name="icon_shape_custom_create">Özel şekil oluştur</string>
+    <string name="icon_shape_custom_edit">Özel şekli düzenle</string>
+    <string name="icon_shape_custom_title">Özel şekil</string>
+    <string name="icon_shape_corner_top_left">Sol üst</string>
+    <string name="icon_shape_corner_top_right">Sağ üst</string>
+    <string name="icon_shape_corner_bottom_left">Sol alt</string>
+    <string name="icon_shape_corner_bottom_right">Sağ alt</string>
+    <string name="icon_shape_corner_round">Yuvarlak</string>
+    <string name="icon_shape_corner_smooth">Yumuşak</string>
+    <string name="icon_shape_corner_cut">Kesik</string>
+    <string name="icon_shape_apply">Uygula</string>
+    <string name="icon_shape_reshape_pack_title">Simge paketi simgelerini şekle uydur</string>
+    <string name="icon_shape_reshape_pack_summary">Simge paketi simgelerini seçilen simge şeklinde uyumlu bir arka plana yerleştir</string>
+    <string name="icon_shape_unavailable_pack_summary">Bu simge paketiyle kullanmak için Simge paketi ayarlarından \u201cSimge paketi simgelerini şekle uydur\u201d seçeneğini açın</string>
+    <string name="folder_shape_title">Klasör şekli</string>
+    <string name="folder_shape_match_icon">Simge şekliyle eşleştir</string>
+    <string name="folder_shape_custom_title">Özel klasör şekli</string>
+    <string name="folder_shape_custom_create">Özel klasör şekli oluştur</string>
+    <string name="folder_shape_custom_edit">Özel klasör şeklini düzenle</string>
     <!-- Wallpaper carousel -->
     <string name="wallpaper_carousel_title">Duvar kağıdı döngüsü</string>
     <string name="wallpaper_carousel_summary">Uzun dokunuş menüsünden duvar kağıtlarını hızlıca değiştir</string>
@@ -460,21 +460,21 @@
     <string name="unlock_app">Yakın geçmişte kilidi açılan uygulama</string>
     <string name="lock_app">Yakın geçmişte kilitlenen uygulama</string>
     <!-- Page transition -->
-    <string name="page_transition_title">Transition effect</string>
-    <string name="page_transition_none">None</string>
-    <string name="page_transition_simple">Simple</string>
-    <string name="page_transition_cube">Cube</string>
-    <string name="page_transition_card_stack">Card stack</string>
+    <string name="page_transition_title">Geçiş efekti</string>
+    <string name="page_transition_none">Yok</string>
+    <string name="page_transition_simple">Basit</string>
+    <string name="page_transition_cube">Küp</string>
+    <string name="page_transition_card_stack">Kart destesi</string>
     <string name="page_transition_tablet">Tablet</string>
-    <string name="page_transition_revolving_door">Revolving door</string>
-    <string name="page_transition_flip">Flip</string>
-    <string name="page_transition_flip_vertical">Flip vertical</string>
-    <string name="page_transition_in_and_out">In and out</string>
-    <string name="page_transition_accordion">Accordion</string>
-    <string name="page_transition_glass">Glass</string>
-    <string name="page_transition_wipe">Wipe</string>
-    <string name="page_transition_zoom_fade">Zoom fade</string>
-    <string name="page_transition_throw">Throw</string>
+    <string name="page_transition_revolving_door">Döner kapı</string>
+    <string name="page_transition_flip">Çevir</string>
+    <string name="page_transition_flip_vertical">Dikey çevir</string>
+    <string name="page_transition_in_and_out">İçe ve dışa</string>
+    <string name="page_transition_accordion">Akordeon</string>
+    <string name="page_transition_glass">Cam</string>
+    <string name="page_transition_wipe">Süpürme</string>
+    <string name="page_transition_zoom_fade">Yakınlaştır ve soluklaştır</string>
+    <string name="page_transition_throw">Fırlat</string>
     <!-- Long press option of an app drawer folder -->
-    <string name="all_apps_remove_folder">Remove folder</string>
+    <string name="all_apps_remove_folder">Klasörü kaldır</string>
 </resources>
